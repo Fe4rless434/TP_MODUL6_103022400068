@@ -4,15 +4,25 @@ class Program
 {
     static void Main(string[] args)
     {
-        // Test semua method
-        SayaMusicTrack track1 = new SayaMusicTrack("Lagu Favorit 1");
+        Console.WriteLine("TEST NORMAL");
+        Console.WriteLine();
+
+        SayaMusicTrack track1 = new SayaMusicTrack("Normal Track Test");
+        track1.IncreasePlayCount(100);
         track1.PrintTrackDetails();
 
-        track1.IncreasePlayCount(150);
-        track1.PrintTrackDetails();
+        Console.WriteLine();
+        Console.WriteLine("TEST OVERFLOW EXCEPTION");
+        Console.WriteLine();
 
-        SayaMusicTrack track2 = new SayaMusicTrack("Lagu Favorit 2");
-        track2.IncreasePlayCount(75);
-        track2.PrintTrackDetails();
+        SayaMusicTrack trackOverflow = new SayaMusicTrack("Overflow Test");
+        for (int i = 0; i < 10000; i++)
+        {
+            trackOverflow.IncreasePlayCount(100000);
+        }
+        trackOverflow.PrintTrackDetails();
+
+
+        Console.ReadKey();
     }
 }
